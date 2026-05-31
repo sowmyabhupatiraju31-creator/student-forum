@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Forum | Login</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body class="login-page">
+
+
+<main class="login-card" aria-labelledby="login-title">
+
+    <section class="brand-block">
+
+        <h1 id="login-title">🎓 Student Forum</h1>
+
+        <p class="tagline">
+            Connect, Learn and Share Knowledge
+        </p>
+
+        <p class="welcome-text">
+            Welcome back! Access your courses,
+            discussions, announcements and
+            academic resources.
+        </p>
+
+    </section>
+
+    <form id="loginForm" class="form-stack" action="home.html">
+
+        <div class="field">
+
+            <label for="loginid">
+                Login ID
+            </label>
+
+            <input
+                class="text-input"
+                id="loginid"
+                name="loginid"
+                type="text"
+                placeholder="Enter your Login ID"
+                required>
+
+        </div>
+
+        <div class="field">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                class="text-input"
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter your Password"
+                required>
+
+        </div>
+
+        <fieldset class="field">
+
+            <legend>
+                Login As
+            </legend>
+
+            <div class="role-grid">
+
+                <label class="role-option">
+
+                    <input
+                        type="radio"
+                        name="role"
+                        value="Student"
+                        checked>
+
+                    <span>
+                        🎓 Student
+                    </span>
+
+                </label>
+
+                <label class="role-option">
+
+                    <input
+                        type="radio"
+                        name="role"
+                        value="Teacher">
+
+                    <span>
+                        👨‍🏫 Teacher
+                    </span>
+
+                </label>
+
+            </div>
+
+        </fieldset>
+
+        <label class="remember-option">
+
+            <input
+                type="checkbox"
+                name="remember">
+
+            Remember Me
+
+        </label>
+
+        <p class="forgot-password">
+            <a href="reset-password.html">
+                Forgot Password?
+            </a>
+        </p>
+
+        <button
+            class="primary-button"
+            type="submit">
+
+            Login
+
+        </button>
+
+    </form>
+
+</main>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", function () {
+
+    const loginName =
+        document.getElementById("loginid").value;
+
+    const role =
+        document.querySelector(
+            'input[name="role"]:checked'
+        ).value;
+
+    localStorage.setItem(
+        "userName",
+        loginName
+    );
+
+    localStorage.setItem(
+        "userRole",
+        role
+    );
+
+});
+
+</script>
+
+</body>
+</html>

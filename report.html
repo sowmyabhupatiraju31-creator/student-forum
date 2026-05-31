@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Forum | Study and Rationale</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <div class="nav-left">
+          <a class="wordmark" href="home.html">STUDENT FORUM</a>
+          <label class="hamburger" for="menu-toggle" aria-label="Open navigation">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+          </label>
+        </div>
+        <input class="hamburger-toggle" id="menu-toggle" type="checkbox">
+        <div class="nav-menu">
+          <a class="nav-link" href="home.html">Home</a>
+          <a class="nav-link" href="course.html">Courses</a>
+          <a class="nav-link" href="new-post.html">Ask</a>
+          <a class="nav-link" href="post.html">Replies</a>
+          <div class="nav-right">
+            <div class="nav-right">
+
+    <span>
+        Welcome,
+        <strong id="userName">Guest</strong>
+
+        <span id="userRole" class="role-pill">
+            Student
+        </span>
+    </span>
+
+    <a class="nav-link" href="index.html">
+        Logout
+    </a>
+
+</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="page-head">
+      <div class="page-title">
+        <div>
+          <h1>Evaluation and Design Rationale</h1>
+          <p>Summary material for the high-fidelity prototype report.</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="page-shell report-grid">
+      <section class="report-card">
+        <h2>Implemented Interaction Scenarios</h2>
+        <ul>
+          <li><strong>Scenario 1:</strong> A user logs in by entering a username and selecting Student or Teacher.</li>
+          <li><strong>Scenario 2:</strong> A user browses course categories, searches, filters, and opens MIT508 discussions.</li>
+          <li><strong>Scenario 3:</strong> A user asks a new question, views a post, and checks replies with student/teacher role labels.</li>
+        </ul>
+      </section>
+
+      <section class="report-card">
+        <h2>Responsive Breakpoints</h2>
+        <p>The tablet breakpoint is set at <strong>900px</strong>, where the toolbar and two-column content become single-column layouts and the navigation switches to a compact menu. The mobile breakpoint is set at <strong>560px</strong>, where forms, cards, buttons, and typography are tightened for one-column reading.</p>
+      </section>
+
+      <section class="report-card">
+        <h2>Usability Study Results</h2>
+        <table class="study-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Task</th>
+              <th>Result</th>
+              <th>Improvement Suggested</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Participant 1</td>
+              <td>Find MIT508 discussions</td>
+              <td>Completed quickly using the Courses navigation and visible course card.</td>
+              <td>Add topic counts to help identify active courses.</td>
+            </tr>
+            <tr>
+              <td>Participant 2</td>
+              <td>Create a new question</td>
+              <td>Completed with no assistance; instructional panel was helpful.</td>
+              <td>Show a confirmation message after submitting.</td>
+            </tr>
+            <tr>
+              <td>Participant 3</td>
+              <td>Identify teacher replies</td>
+              <td>Completed successfully using the green teacher label.</td>
+              <td>Make labels consistent across all pages.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="report-card">
+        <h2>Design Decisions and HCI Principles</h2>
+        <ul>
+          <li><strong>Visibility:</strong> Primary actions such as Login, Ask Question, and Submit Question use prominent button styling.</li>
+          <li><strong>Consistency:</strong> The same navigation, role labels, spacing, and card patterns are used across pages.</li>
+          <li><strong>Recognition over recall:</strong> Course lists, topic titles, and role badges make options visible instead of requiring memory.</li>
+          <li><strong>Error prevention:</strong> Form labels, placeholders, required fields, and instructional text guide users before submission.</li>
+          <li><strong>Accessibility:</strong> Semantic HTML, labels, clear focus states, and adequate contrast support keyboard and screen-reader use.</li>
+        </ul>
+      </section>
+
+      <section class="report-card">
+        <h2>Limitations and Future Improvements</h2>
+        <ul>
+          <li>The prototype uses static placeholder data rather than a real database or authentication system.</li>
+          <li>Search and filter controls are visual placeholders and do not process live results.</li>
+          <li>Future versions should add backend storage, reply posting, validation messages, notification states, and richer teacher moderation tools.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+
+    document.getElementById("userName").textContent =
+        localStorage.getItem("userName") || "Guest";
+
+    document.getElementById("userRole").textContent =
+        localStorage.getItem("userRole") || "Student";
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Forum | Create New Post</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <div class="nav-left">
+          <a class="wordmark" href="home.html">STUDENT FORUM</a>
+          <label class="hamburger" for="menu-toggle" aria-label="Open navigation">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+          </label>
+        </div>
+        <input class="hamburger-toggle" id="menu-toggle" type="checkbox">
+        <div class="nav-menu">
+          <a class="nav-link" href="home.html">Home</a>
+          <a class="nav-link" href="course.html">Courses</a>
+          <a class="nav-link" href="new-post.html" aria-current="page">Ask</a>
+          <a class="nav-link" href="post.html">Replies</a>
+          <div class="nav-right">
+           <div class="nav-right">
+
+    <span>
+        Welcome,
+        <strong id="userName">Guest</strong>
+
+        <span id="userRole" class="role-pill">
+            Student
+        </span>
+    </span>
+
+    <a class="nav-link" href="index.html">
+        Logout
+    </a>
+
+</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="page-head">
+      <div class="page-title">
+        <div>
+          <a class="ghost-button" href="course.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Back</a>
+          <h1>Create New Post</h1>
+        </div>
+      </div>
+    </section>
+
+    <main class="page-shell">
+      <section class="split-layout">
+        <div>
+          <aside class="info-panel">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>
+            <p><strong>Student Question Post</strong>Ask questions about your coursework, assignments, or topics you need help understanding. Teachers and fellow students can provide guidance and answers.</p>
+          </aside>
+
+          <form class="form-card form-stack" action="post.html">
+            <div class="field">
+              <label for="post-title">Question Title:</label>
+              <input class="text-input" id="post-title" name="post-title" type="text" placeholder="e.g., How do I approach Assignment 1?" required>
+            </div>
+            <div class="field">
+              <label for="post-description">Detailed Question:</label>
+              <textarea class="textarea" id="post-description" name="post-description" placeholder="Describe your question in detail. Include what you've tried and where you're stuck..." required></textarea>
+            </div>
+            <button class="primary-button" type="submit">Submit Question</button>
+          </form>
+        </div>
+
+        <aside class="sidebar-panel">
+          <h2>Good Question Checklist</h2>
+          <ul>
+            <li>Use a clear title.</li>
+            <li>Explain what you have tried.</li>
+            <li>Mention the course topic or assignment.</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+
+    document.getElementById("userName").textContent =
+        localStorage.getItem("userName") || "Guest";
+
+    document.getElementById("userRole").textContent =
+        localStorage.getItem("userRole") || "Student";
+
+    </script>
+  </body>
+</html>

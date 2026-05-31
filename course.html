@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Forum | Course</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<nav class="nav-shell">
+
+    <div class="nav-left">
+        <a class="wordmark" href="home.html">
+            STUDENT FORUM
+        </a>
+    </div>
+
+    <div class="nav-menu">
+
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="course.html">Courses</a>
+        <a class="nav-link" href="new-post.html">Ask</a>
+        <a class="nav-link" href="post.html">Replies</a>
+
+        <div class="nav-right">
+
+            <span>
+                Welcome,
+                <strong id="userName">Guest</strong>
+
+                <span id="userRole" class="role-pill">
+                    Student
+                </span>
+            </span>
+
+            <a class="nav-link" href="index.html">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+</header>
+
+<section class="page-head">
+
+<div class="page-title">
+
+    <div>
+
+        <a class="ghost-button" href="home.html">
+            ← Back
+        </a>
+
+        <h1 id="courseTitle">
+            Course
+        </h1>
+
+    </div>
+
+    <a class="primary-button" href="new-post.html">
+        Ask Question
+    </a>
+
+</div>
+
+</section>
+
+<main class="page-shell">
+
+<div class="split-layout">
+
+    <section class="topic-list">
+
+        <a class="topic-card" href="post.html">
+            <strong>Assignment 1 Help</strong>
+            <br>
+            <span class="meta">
+                Started by a student, 2 replies
+            </span>
+        </a>
+
+        <a class="topic-card" href="post.html">
+            <strong>Week 3 Lecture Discussion</strong>
+            <br>
+            <span class="meta">
+                Design patterns and UML examples
+            </span>
+        </a>
+
+        <a class="topic-card" href="post.html">
+            <strong>Exam Preparation Questions</strong>
+            <br>
+            <span class="meta">
+                Common revision topics
+            </span>
+        </a>
+
+        <a class="topic-card" href="post.html">
+            <strong>Project Ideas Discussion</strong>
+            <br>
+            <span class="meta">
+                Brainstorming team project concepts
+            </span>
+        </a>
+
+        <a class="topic-card" href="post.html">
+            <strong>General Q&A</strong>
+            <br>
+            <span class="meta">
+                Open questions for classmates and teachers
+            </span>
+        </a>
+
+    </section>
+
+    <aside class="sidebar-panel">
+
+        <h2>Interaction Scenario</h2>
+
+        <ul>
+            <li>Browse course categories from Home.</li>
+            <li>Open course discussion topics.</li>
+            <li>Ask a question or view replies.</li>
+        </ul>
+
+    </aside>
+
+</div>
+
+</main>
+
+<script>
+
+// Logged-in user
+document.getElementById("userName").textContent =
+    localStorage.getItem("userName") || "Guest";
+
+document.getElementById("userRole").textContent =
+    localStorage.getItem("userRole") || "Student";
+
+// Dynamic course title
+const params =
+    new URLSearchParams(window.location.search);
+
+const course =
+    params.get("course");
+
+document.getElementById("courseTitle").textContent =
+    "Course: " + (course || "No Course Selected");
+
+</script>
+
+</body>
+</html>

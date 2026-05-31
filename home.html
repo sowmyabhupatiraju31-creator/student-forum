@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Forum | Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <nav class="nav-shell">
+
+<div class="nav-left">
+  <a class="wordmark" href="home.html">
+    STUDENT FORUM
+  </a>
+</div>
+
+<div class="nav-menu">
+
+  <a class="nav-link" href="home.html">Home</a>
+  <a class="nav-link" href="course.html">Courses</a>
+  <a class="nav-link" href="new-post.html">Ask</a>
+  <a class="nav-link" href="post.html">Replies</a>
+
+  <div class="nav-right">
+
+    <span>
+      Welcome,
+      <strong id="userName">Guest</strong>
+
+      <span id="userRole" class="role-pill">
+        Student
+      </span>
+    </span>
+
+    <a class="nav-link" href="index.html">
+      Logout
+    </a>
+
+  </div>
+
+</div>
+
+  </nav>
+
+</header>
+
+<main class="page-shell">
+
+  <section class="hero-banner">
+
+<h1>Welcome to Student Forum</h1>
+
+<p>
+  Connect with classmates and teachers,
+  ask questions, share knowledge,
+  and participate in academic discussions.
+</p>
+
+<a href="new-post.html" class="primary-button">
+  Ask a Question
+</a>
+
+  </section>
+
+  <section class="stats-grid">
+
+<div class="stat-card">
+  <h3>120+</h3>
+  <p>Student Posts</p>
+</div>
+
+  </section>
+
+  <section class="announcement-card">
+
+<h2>📢 Latest Announcement</h2>
+
+<p>
+  Assignment 3 submission is due in Week 14.
+  Please ensure all project documentation
+  and prototype files are uploaded before
+  the deadline.
+</p>
+
+  </section>
+
+  <section>
+
+<h2 class="section-title">
+  Course Categories
+</h2>
+
+<div class="course-grid">
+
+  <a class="course-card"
+   href="course.html?course=MIT508%20-%20Software%20Engineering">
+   💻 MIT508 - Software Engineering
+</a>
+
+<a class="course-card"
+   href="course.html?course=Programming%20Fundamentals">
+   🖥 Programming Fundamentals
+</a>
+
+<a class="course-card"
+   href="course.html?course=Database%20Systems">
+   🗄 Database Systems
+</a>
+
+<a class="course-card"
+   href="course.html?course=Computer%20Networks">
+   🌐 Computer Networks
+</a>
+
+<a class="course-card"
+   href="course.html?course=Web%20Development">
+   🎨 Web Development
+</a>
+
+</div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2025 Student Forum</p>
+</footer>
+
+<script>
+
+const storedName =
+  localStorage.getItem("userName");
+
+const storedRole =
+  localStorage.getItem("userRole");
+
+if (storedName) {
+  document.getElementById("userName").textContent =
+    storedName;
+}
+
+if (storedRole) {
+  document.getElementById("userRole").textContent =
+    storedRole;
+}
+
+</script>
+
+</body>
+</html>
